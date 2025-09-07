@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VELAR Studio — Diseño minimalista</title>
+  <meta name="description" content="VELAR Studio — Producto ficticio: VELAR One. Interfaz minimalista, animaciones suaves y 3D." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- GSAP -->
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js" defer></script>
+  <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js" defer></script>
+  <!-- Three.js (r152+) -->
+  <script src="https://unpkg.com/three@0.152.0/build/three.min.js" defer></script>
+  <script src="https://unpkg.com/three@0.152.0/examples/js/controls/OrbitControls.js" defer></script>
+  <!-- preload critical images -->
+  <link rel="preload" as="image" href="assets/velar-one-hero.jpg">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="assets/velar-mark.svg" alt="VELAR" class="brand-mark">
+        <span class="brand-name">VELAR</span>
+      </div>
+      <nav class="nav">
+        <a href="#product" class="nav-link">Producto</a>
+        <a href="#design" class="nav-link">Diseño</a>
+        <a href="#specs" class="nav-link">Especificaciones</a>
+        <a href="#cta" class="nav-ghost">Comprar</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero" id="home" aria-label="Presentación VELAR One">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <small class="eyebrow">NUEVO · Edición Limitada</small>
+          <h1 class="hero-title">VELAR One</h1>
+          <p class="hero-sub">Rendimiento sublime. Diseño que respira. Tecnología que desaparece.</p>
+          <div class="hero-cta">
+            <a href="#product" class="btn primary">Descubrir</a>
+            <a href="#specs" class="btn ghost">Ficha técnica</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <!-- 3D canvas container -->
+          <div id="three-canvas" class="three-canvas" aria-hidden="true"></div>
+          <!-- fallback image for low-power devices -->
+          <img src="assets/velar-one-hero.jpg" alt="VELAR One — mockup" class="hero-fallback">
+        </div>
+      </div>
+      <div class="hero-scroll-indicator">
+        <span></span>
+      </div>
+    </section>
+
+    <hr class="section-sep">
+
+    <!-- Product section -->
+    <section id="product" class="product-section">
+      <div class="container product-inner">
+        <div class="product-grid">
+          <div class="product-media">
+            <picture>
+              <source srcset="assets/velar-one-1.webp" type="image/webp">
+              <img src="assets/velar-one-1.jpg" alt="VELAR One detalle" loading="lazy">
+            </picture>
+          </div>
+
+          <div class="product-copy">
+            <h2 class="section-title">Diseñado sin ruido</h2>
+            <p class="lead">Cada superficie de VELAR One ha sido esculpida para desaparecer de la vista y permanecer en la memoria. Tipografía amplia, márgenes generosos y una paleta monocromática con acentos en plata.</p>
+
+            <ul class="features">
+              <li><strong>Material:</strong> Aleación cerámica / titanio.</li>
+              <li><strong>Pantalla:</strong> 6.8" OLED LTPO, 120 Hz adaptativo.</li>
+              <li><strong>Batería:</strong> 36 horas reales en uso cotidiano.</li>
+            </ul>
+
+            <div class="scroll-gallery" aria-hidden="false">
+              <div class="gallery-track">
+                <img src="assets/velar-one-2.jpg" alt="VELAR One ángulo" loading="lazy">
+                <img src="assets/velar-one-3.jpg" alt="VELAR One perfil" loading="lazy">
+                <img src="assets/velar-one-4.jpg" alt="VELAR One textura" loading="lazy">
+              </div>
+            </div>
+
+            <div class="product-actions">
+              <a href="#cta" class="btn primary large">Reservar edición</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-sep">
+
+    <!-- CTA -->
+    <section id="cta" class="cta-section">
+      <div class="container cta-inner">
+        <div class="cta-copy">
+          <h3 class="cta-title">VELAR One — Reserva tu ejemplar</h3>
+          <p class="cta-sub">Edición limitada. Entrega estimada: Q1 2026.</p>
+        </div>
+        <form class="cta-form" action="#" onsubmit="event.preventDefault(); onReserve();">
+          <input class="input" type="email" placeholder="Correo electrónico" required>
+          <select class="input select" name="model">
+            <option value="one">VELAR One — Onyx</option>
+            <option value="one-silver">VELAR One — Silver</option>
+          </select>
+          <button type="submit" class="btn primary">Reservar ahora</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© <strong>VELAR Studio</strong> 2025</div>
+        <div class="footer-links">
+          <a href="#">Privacidad</a>
+          <a href="#">Términos</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="three-scene.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
